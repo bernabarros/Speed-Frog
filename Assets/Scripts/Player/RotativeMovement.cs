@@ -36,6 +36,8 @@ public class RotativeMovement : MonoBehaviour
     private float oneSideProbeDuration;
 
     public LayerMask GroundLayer => _groundLayer;
+    public bool IsGrounded => isGrounded;
+    public bool IsJumping => isJumping;
 
     private float Flatness => Vector2.Dot(groundNormalOG, -startingGravityDirection);
 
