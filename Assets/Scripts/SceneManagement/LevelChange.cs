@@ -4,12 +4,12 @@ using UnityEngine.SceneManagement;
 
 public class LevelChange : MonoBehaviour
 {
-    [SerializeField] private int levelIndex;
-    [SerializeField] private InputActionReference changeLevelAction;
+    [SerializeField] private int _levelIndex;
+    [SerializeField] private InputActionReference _changeLevelAction;
 
     void Update()
     {
-        if(changeLevelAction.action.triggered)
+        if(_changeLevelAction.action.triggered)
         {
             LoadLevel();
         }
@@ -25,6 +25,6 @@ public class LevelChange : MonoBehaviour
 
     private void LoadLevel()
     {
-        SceneManager.LoadScene(levelIndex);
+        SceneManager.LoadScene(_levelIndex);
     }
 }

@@ -3,26 +3,26 @@ using UnityEngine;
 
 public class Switch : MonoBehaviour
 {
-    [SerializeField] private bool switchStatus = false;
-    private SpriteRenderer spriteRenderer;
-    public bool SwitchStatus => switchStatus;
+    [SerializeField] private bool _switchStatus = false;
+    private SpriteRenderer _spriteRenderer;
+    public bool SwitchStatus => _switchStatus;
     public event Action OnSwitchActivated;
     [SerializeField] private Color onColor = Color.lightBlue;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        _spriteRenderer = GetComponent<SpriteRenderer>();
     }
     
     public void Activate()
     {
-        if(switchStatus)
+        if(_switchStatus)
         {
             return;
         }
         
-        switchStatus = true;
-        spriteRenderer.color = onColor;
+        _switchStatus = true;
+        _spriteRenderer.color = onColor;
 
         OnSwitchActivated?.Invoke();
     }

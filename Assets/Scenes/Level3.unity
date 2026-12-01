@@ -6176,7 +6176,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4019979284841411297, guid: deb30f7e6c9eedd46a3e5b3cb9d793e7, type: 3}
       propertyPath: m_Name
-      value: Canvas
+      value: ScoreCanvas
       objectReference: {fileID: 0}
     - target: {fileID: 6548175872903877368, guid: deb30f7e6c9eedd46a3e5b3cb9d793e7, type: 3}
       propertyPath: m_Pivot.x
@@ -8534,7 +8534,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44244e5b405ba014192ba6dfc4c4c844, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelChange
-  levelIndex: 0
+  levelIndex: 3
   changeLevelAction: {fileID: -5351457528531785287, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1001 &1607378557
 PrefabInstance:

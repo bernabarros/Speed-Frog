@@ -9835,7 +9835,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4019979284841411297, guid: deb30f7e6c9eedd46a3e5b3cb9d793e7, type: 3}
       propertyPath: m_Name
-      value: Canvas
+      value: ScoreCanvas
       objectReference: {fileID: 0}
     - target: {fileID: 6548175872903877368, guid: deb30f7e6c9eedd46a3e5b3cb9d793e7, type: 3}
       propertyPath: m_Pivot.x

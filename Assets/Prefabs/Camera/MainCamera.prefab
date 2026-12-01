@@ -80,7 +80,7 @@ GameObject:
   - component: {fileID: 8897880360949845274}
   - component: {fileID: 2839849535487757877}
   m_Layer: 0
-  m_Name: Main Camera
+  m_Name: MainCamera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
