@@ -2412,6 +2412,10 @@ PrefabInstance:
       propertyPath: connectedSwitch
       value: 
       objectReference: {fileID: 778611935}
+    - target: {fileID: 4055425663179812738, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
+      propertyPath: _connectedSwitch
+      value: 
+      objectReference: {fileID: 778611935}
     - target: {fileID: 4886797503866744009, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -4037,6 +4041,10 @@ PrefabInstance:
       propertyPath: connectedSwitch
       value: 
       objectReference: {fileID: 110724079}
+    - target: {fileID: 4055425663179812738, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
+      propertyPath: _connectedSwitch
+      value: 
+      objectReference: {fileID: 98155901}
     - target: {fileID: 4886797503866744009, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -5975,6 +5983,10 @@ PrefabInstance:
       propertyPath: connectedSwitch
       value: 
       objectReference: {fileID: 2140024271}
+    - target: {fileID: 4055425663179812738, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
+      propertyPath: _connectedSwitch
+      value: 
+      objectReference: {fileID: 2140024271}
     - target: {fileID: 4886797503866744009, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -6051,6 +6063,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4055425663179812738, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
       propertyPath: connectedSwitch
+      value: 
+      objectReference: {fileID: 1583174477}
+    - target: {fileID: 4055425663179812738, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
+      propertyPath: _connectedSwitch
       value: 
       objectReference: {fileID: 1583174477}
     - target: {fileID: 4886797503866744009, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
@@ -7340,6 +7356,10 @@ PrefabInstance:
       propertyPath: connectedSwitch
       value: 
       objectReference: {fileID: 110724079}
+    - target: {fileID: 4055425663179812738, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
+      propertyPath: _connectedSwitch
+      value: 
+      objectReference: {fileID: 110724079}
     - target: {fileID: 4886797503866744009, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -8140,6 +8160,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4055425663179812738, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
       propertyPath: connectedSwitch
+      value: 
+      objectReference: {fileID: 775241130}
+    - target: {fileID: 4055425663179812738, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
+      propertyPath: _connectedSwitch
       value: 
       objectReference: {fileID: 775241130}
     - target: {fileID: 4886797503866744009, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
@@ -9510,6 +9534,10 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4055425663179812738, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
       propertyPath: connectedSwitch
+      value: 
+      objectReference: {fileID: 1583174477}
+    - target: {fileID: 4055425663179812738, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
+      propertyPath: _connectedSwitch
       value: 
       objectReference: {fileID: 1583174477}
     - target: {fileID: 4886797503866744009, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
@@ -10990,6 +11018,10 @@ PrefabInstance:
       propertyPath: connectedSwitch
       value: 
       objectReference: {fileID: 98155901}
+    - target: {fileID: 4055425663179812738, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
+      propertyPath: _connectedSwitch
+      value: 
+      objectReference: {fileID: 98155901}
     - target: {fileID: 4886797503866744009, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
       propertyPath: m_Color.b
       value: 0
@@ -11068,6 +11100,10 @@ PrefabInstance:
       propertyPath: connectedSwitch
       value: 
       objectReference: {fileID: 98155901}
+    - target: {fileID: 4055425663179812738, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
+      propertyPath: _connectedSwitch
+      value: 
+      objectReference: {fileID: 110724079}
     - target: {fileID: 4886797503866744009, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
       propertyPath: m_Color.b
       value: 0
