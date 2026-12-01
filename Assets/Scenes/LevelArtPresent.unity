@@ -746,7 +746,7 @@ GameObject:
   - component: {fileID: 85268467}
   - component: {fileID: 85268468}
   m_Layer: 0
-  m_Name: "\xB4Crate_2"
+  m_Name: Crate_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1974,7 +1974,7 @@ Transform:
   m_GameObject: {fileID: 321115735}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 137.15, y: 1.2399998, z: 0}
+  m_LocalPosition: {x: 137.15, y: 1.53, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3342,7 +3342,7 @@ GameObject:
   - component: {fileID: 761193344}
   - component: {fileID: 761193345}
   m_Layer: 0
-  m_Name: "\xB4Crate_1"
+  m_Name: Crate_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5224,7 +5224,7 @@ Transform:
   m_GameObject: {fileID: 1050995014}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 94.82, y: 1.8699999, z: 0}
+  m_LocalPosition: {x: 98.92036, y: 1.51, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5529,7 +5529,7 @@ GameObject:
   - component: {fileID: 1106467448}
   - component: {fileID: 1106467449}
   m_Layer: 0
-  m_Name: Machine_4 (1)
+  m_Name: Machine_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6283,7 +6283,7 @@ Transform:
   m_GameObject: {fileID: 1183126170}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 85.64964, y: 2.58, z: 0}
+  m_LocalPosition: {x: 89.75, y: 2.58, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8993,7 +8993,7 @@ GameObject:
   - component: {fileID: 1678684658}
   - component: {fileID: 1678684659}
   m_Layer: 0
-  m_Name: "\xB4Crate_3"
+  m_Name: Crate_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
