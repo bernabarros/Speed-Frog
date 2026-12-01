@@ -665,6 +665,7 @@ Transform:
   - {fileID: 859879364}
   - {fileID: 680902778}
   - {fileID: 488230093}
+  - {fileID: 641024409}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!224 &101038155 stripped
@@ -4208,8 +4209,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44244e5b405ba014192ba6dfc4c4c844, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelChange
-  levelIndex: 2
-  changeLevelAction: {fileID: -5351457528531785287, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  _levelIndex: 2
+  _changeLevelAction: {fileID: -5351457528531785287, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!212 &641024408
 SpriteRenderer:
   serializedVersion: 2
@@ -4277,12 +4278,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 641024406}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 407.487, y: 18.507, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 303.96304, y: 3.0652704, z: 0}
   m_LocalScale: {x: 5, y: 5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 98589394}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &641024410
 BoxCollider2D:
@@ -11507,7 +11508,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aedea9920df6f674dbe62eb610c73a25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExitGame
-  exitAction: {fileID: 7024865189820829168, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  _exitAction: {fileID: 7024865189820829168, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!4 &1988305980
 Transform:
   m_ObjectHideFlags: 0
@@ -13159,4 +13160,3 @@ SceneRoots:
   - {fileID: 98589394}
   - {fileID: 1901062136}
   - {fileID: 1988305980}
-  - {fileID: 641024409}
