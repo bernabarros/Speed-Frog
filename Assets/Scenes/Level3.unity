@@ -9345,7 +9345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44244e5b405ba014192ba6dfc4c4c844, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelChange
-  _levelIndex: 3
+  _levelIndex: 0
   _changeLevelAction: {fileID: -5351457528531785287, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1001 &1607378557
 PrefabInstance:

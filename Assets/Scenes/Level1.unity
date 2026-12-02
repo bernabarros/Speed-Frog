@@ -425,7 +425,7 @@ PrefabInstance:
     - target: {fileID: 8959455855710941409, guid: 017857df6e4afa24a963ad8088886ef8, type: 3}
       propertyPath: m_ShapeTexture
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2800000, guid: b281b91a70a624a0da1c43adc1c30c7b, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -607,8 +607,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 90
       objectReference: {fileID: 0}
-    - target: {fileID: 8959455855710941409, guid: 017857df6e4afa24a963ad8088886ef8, type: 3}
-      propertyPath: m_ShapeTexture
+    - target: {fileID: 8499834474652596652, guid: 017857df6e4afa24a963ad8088886ef8, type: 3}
+      propertyPath: m_Creator
       value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -4017,7 +4017,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44244e5b405ba014192ba6dfc4c4c844, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelChange
-  _levelIndex: 1
+  _levelIndex: 2
   _changeLevelAction: {fileID: -5351457528531785287, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!61 &1459253249
 BoxCollider2D:
