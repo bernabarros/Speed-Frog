@@ -11,7 +11,7 @@ public class PlayerAnimationHandler : MonoBehaviour
 
     private void Update()
     {
-        bool walking = _movement.IsGrounded && Mathf.Abs(_input.GetMovementInput().x) > 0.1f;
+        bool walking = _movement.IsGrounded && Mathf.Abs(_movement.GetHorizontalSpeed()) > 0.1f;
         _animator.SetBool("IsWalking", walking);
         _animator.SetBool("IsJumping", _movement.IsJumping);
         _animator.SetBool("IsFlipped", _spriteRenderer.flipX);

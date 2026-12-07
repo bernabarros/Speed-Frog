@@ -31,7 +31,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.1, y: 1.1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 7040738121757105624}
   m_Father: {fileID: 8013270698485009738}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8505972898426169076
@@ -152,12 +153,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2117444681613526246}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.23, z: -0.2}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.20909092, z: -0.2}
+  m_LocalScale: {x: 0.9090909, y: 0.9090909, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8013270698485009738}
+  m_Father: {fileID: 5859298526598483310}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!120 &2841036825917794703
 LineRenderer:
@@ -340,7 +341,6 @@ Transform:
   m_Children:
   - {fileID: 1622323773286440716}
   - {fileID: 5859298526598483310}
-  - {fileID: 7040738121757105624}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &9008250175206618398
@@ -449,16 +449,16 @@ MonoBehaviour:
   _movementSpeed: 25
   _accelerationRate: 30
   _jumpForce: 20
-  _gravityStrength: 39.24
+  _gravityStrength: 58.86
   _groundCheckDistance: 0.2
   _groundProbeOffset: 0.3
   _groundSnapForce: 20
-  _rotationSpeed: 360
+  _rotationSpeed: 720
   _returnToNormalSpeed: 360
   _returnToNormalDelay: 0.25
-  _deaccelerationRate: 40
+  _deaccelerationRate: 50
   _frictionRate: 60
-  _slopeFactor: 30
+  _slopeFactor: 25
   _airDragRate: 1.5
   _wallFallSpeedThreshold: 3
 --- !u!70 &5600200506091094493

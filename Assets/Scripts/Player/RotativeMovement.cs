@@ -316,6 +316,12 @@ public class RotativeMovement : MonoBehaviour
         _rigidbody2D.AddForce(groundNormal * _jumpForce, ForceMode2D.Impulse);
     }
 
+    public float GetHorizontalSpeed()
+    {
+        Vector2 tangent = GetSurfaceTangent(groundNormalOG);
+        return Vector2.Dot(_rigidbody2D.linearVelocity, tangent);
+    }
+
 
     ///
     /// Gizmos
