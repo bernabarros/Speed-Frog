@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8505972898426169076}
   - component: {fileID: 364645518129754840}
   - component: {fileID: 1347026251594679598}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -138,7 +138,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7040738121757105624}
   - component: {fileID: 2841036825917794703}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GrappleLine
   m_TagString: Untagged
   m_Icon: {fileID: -5442936267250999957, guid: 0000000000000000d000000000000000, type: 0}
@@ -154,7 +154,7 @@ Transform:
   m_GameObject: {fileID: 2117444681613526246}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.20909092, z: -0.2}
+  m_LocalPosition: {x: 0, y: 0.2090909, z: -0.2}
   m_LocalScale: {x: 0.9090909, y: 0.9090909, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -186,7 +186,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 8498c56a220bffd44a23920948b3e0c8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -211,6 +211,7 @@ LineRenderer:
   m_MaskInteraction: 0
   m_Positions:
   - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 1}
   - {x: 0, y: 0, z: 1}
   m_Parameters:
     serializedVersion: 3
@@ -279,7 +280,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1622323773286440716}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: GroundCheck
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -295,7 +296,7 @@ Transform:
   m_GameObject: {fileID: 2327288043966274262}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1, z: 0}
+  m_LocalPosition: {x: 0, y: -0.7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -319,7 +320,7 @@ GameObject:
   - component: {fileID: 6219435257614030707}
   - component: {fileID: 4265719016347620000}
   - component: {fileID: 7801203672889060677}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -425,7 +426,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 1
+  m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
@@ -447,18 +448,19 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   _movementSpeed: 25
-  _accelerationRate: 30
-  _jumpForce: 20
+  _accelerationRate: 35
+  _jumpForce: 25
   _gravityStrength: 58.86
-  _groundCheckDistance: 0.2
+  _groundCheckDistance: 0.5
   _groundProbeOffset: 0.3
   _groundSnapForce: 20
   _rotationSpeed: 720
   _returnToNormalSpeed: 360
   _returnToNormalDelay: 0.25
-  _deaccelerationRate: 50
+  _deaccelerationRate: 100
   _frictionRate: 60
   _slopeFactor: 25
+  _minimumSlopeAngle: 30
   _airDragRate: 1.5
   _wallFallSpeedThreshold: 3
 --- !u!70 &5600200506091094493

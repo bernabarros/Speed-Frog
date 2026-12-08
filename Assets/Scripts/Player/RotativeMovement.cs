@@ -17,9 +17,10 @@ public class RotativeMovement : MonoBehaviour
     [SerializeField] private float _rotationSpeed = 360f;
     [SerializeField] private float _returnToNormalSpeed = 90f;
     [SerializeField] private float _returnToNormalDelay = 0.25f;
-    [SerializeField] private float _deaccelerationRate = 0.1f;
+    [SerializeField] private float _deaccelerationRate = 60f;
     [SerializeField] private float _frictionRate = 40f;
     [SerializeField] private float _slopeFactor = 80f;
+    [SerializeField, Range(0f, 90f)] private float _minimumSlopeAngle = 30f;
     [SerializeField, Min(0f)] private float _airDragRate = 1.5f;
     [SerializeField, Min(0f)] private float _wallFallSpeedThreshold = 3f;
 
@@ -54,7 +55,6 @@ public class RotativeMovement : MonoBehaviour
     private void Update()
     {
         horizontalInput = input.GetMovementInput().x;
-        _sprRot.RotateSprite(grapplingHook.IsAttached || isGrappleJumping ? GetGroundAngle() : _rigidbody2D.rotation);
         _sprRot.FlipSprite(horizontalInput, isGrounded);
     }
 
@@ -88,8 +88,10 @@ public class RotativeMovement : MonoBehaviour
         if (isGrounded)
         {
             Vector2 tangent = GetSurfaceTangent(groundNormalOG);
-            float downhillAcceleration = _slopeFactor
-                * Vector2.Dot(startingGravityDirection, tangent);
+            float slopeAngle = Mathf.Acos(Mathf.Clamp(Flatness, -1f, 1f)) * Mathf.Rad2Deg;
+            float downhillAcceleration = slopeAngle >= _minimumSlopeAngle
+                ? _slopeFactor * Vector2.Dot(startingGravityDirection, tangent)
+                : 0f;
             float tangentSpeed = Vector2.Dot(_rigidbody2D.linearVelocity, tangent);
 
             if (isIdle && (Mathf.Approximately(downhillAcceleration, 0f) || tangentSpeed * downhillAcceleration < 0f))
@@ -109,7 +111,7 @@ public class RotativeMovement : MonoBehaviour
             if (currentSpeed * inputDirection < 0f)
             {
                 float deceleration = _deaccelerationRate;
-                acceleratedSpeed = Mathf.MoveTowards(currentSpeed, 0f, deceleration * Time.fixedDeltaTime);
+                acceleratedSpeed = Mathf.MoveTowards(currentSpeed, inputDirection * _movementSpeed, deceleration * Time.fixedDeltaTime);
             }
             else if (currentSpeed * inputDirection < _movementSpeed)
             {
@@ -175,11 +177,6 @@ public class RotativeMovement : MonoBehaviour
 
     private float GetGroundAngle() => Mathf.Atan2(groundNormalOG.y, groundNormalOG.x) * Mathf.Rad2Deg - 90f;
 
-    private void SnapSprite()
-    {
-        _sprRot.RotateSprite(GetGroundAngle());
-        Physics2D.SyncTransforms();
-    }
 
     public void AttachToSurface(Vector2 surfaceNormal)
     {
@@ -187,7 +184,6 @@ public class RotativeMovement : MonoBehaviour
         isGrounded = true;
         isJumping = false;
         _rigidbody2D.rotation = GetGroundAngle();
-        SnapSprite();
     }
 
     private void ApplyGravity(bool isGrounded, bool isIdle, bool gravityPullsAwayFromSurface)
@@ -302,7 +298,6 @@ public class RotativeMovement : MonoBehaviour
             groundNormalOG = -startingGravityDirection;
             isGrappleJumping = true;
             isJumping = true;
-            SnapSprite();
             _rigidbody2D.AddForce(jumpDir * _jumpForce, ForceMode2D.Impulse);
             return;
         }
