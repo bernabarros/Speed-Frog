@@ -35,6 +35,8 @@ public class GrapplingHook : MonoBehaviour
     private Vector2 TargetPosition => _anchor + _surfaceNormal * surfaceOffset;
     [SerializeField] private float _surfaceSkin = 0.02f;
 
+    [SerializeField] private int _grappleDamage = 1;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -165,6 +167,13 @@ public class GrapplingHook : MonoBehaviour
         if (hitSwitch != null)
         {
             hitSwitch.Activate();
+        }
+
+        EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
+
+        if (enemy != null)
+        {
+            enemy.TakeDamage(_grappleDamage);
         }
 
         colliderToggle.HandleGrappleHit(hit.collider);
