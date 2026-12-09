@@ -313,7 +313,7 @@ GameObject:
   - component: {fileID: 46318409}
   - component: {fileID: 46318408}
   - component: {fileID: 46318410}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -452,7 +452,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75f55224fdad7954898bfeacf717dc73, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OpenDoor
-  _connectedSwitch: {fileID: 0}
+  _connectedSwitch: {fileID: 2084741707}
 --- !u!1 &47475005
 GameObject:
   m_ObjectHideFlags: 0
@@ -8240,6 +8240,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   _maxHealth: 2
   _scoreSystem: {fileID: 1877810592}
+  _damageCooldown: 1
+  _flashColor: {r: 1, g: 0, b: 0, a: 1}
+  _flashInterval: 0.1
 --- !u!1 &522125865
 GameObject:
   m_ObjectHideFlags: 0
@@ -27391,6 +27394,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 985562364437863714, guid: bc57d0b5e8a874345a1ccc851813abc3, type: 3}
   m_PrefabInstance: {fileID: 3848695074842227459}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2084741707 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2975904253209345076, guid: bc57d0b5e8a874345a1ccc851813abc3, type: 3}
+  m_PrefabInstance: {fileID: 3848695074842227459}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 317875f20b162e0419d9e65e3de2295c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Switch
 --- !u!1 &2090398230
 GameObject:
   m_ObjectHideFlags: 0
@@ -28702,6 +28716,10 @@ PrefabInstance:
       propertyPath: connectedSwitch
       value: 
       objectReference: {fileID: 938587531}
+    - target: {fileID: 4055425663179812738, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
+      propertyPath: _connectedSwitch
+      value: 
+      objectReference: {fileID: 938587531}
     - target: {fileID: 5426403841484132890, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.95
@@ -28745,6 +28763,10 @@ PrefabInstance:
     - target: {fileID: 8539626697906677636, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
       propertyPath: m_Name
       value: Door1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8539626697906677636, guid: fa0ba682dc41bb846aa4d2bc7cc9d6fa, type: 3}
+      propertyPath: m_Layer
+      value: 3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
