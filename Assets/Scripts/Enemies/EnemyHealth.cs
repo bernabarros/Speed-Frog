@@ -19,6 +19,8 @@ public class EnemyHealth : MonoBehaviour
 
     void Awake()
     {
+        _scoreSystem = FindFirstObjectByType<ScoreSystem>();
+
         _currentHealth = _maxHealth;
 
         _spriteRenderers = GetComponentsInChildren<SpriteRenderer>();
