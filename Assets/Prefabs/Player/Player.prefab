@@ -530,13 +530,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GrapplingHook
   _lR: {fileID: 2841036825917794703}
-  _length: 10
+  _length: 5
   _pullSpeed: 25
   _stopDistance: 0.2
   _grapplePointLaunchSpeed: 15
   _wallNormalTolerance: 0.3
-  _unattachedVisualScale: 0.25
+  _unattachedVisualScale: 1
+  _lineExtendSpeed: 40
+  _wallLineExtendSpeed: 250
   _surfaceSkin: 0.02
+  _grappleDamage: 1
 --- !u!114 &6219435257614030707
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -549,7 +552,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6d018d36f4b6af44a3ace1c6b5298cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreSystem
-  scoreText: {fileID: 0}
+  _scoreTotalText: {fileID: 0}
 --- !u!114 &4265719016347620000
 MonoBehaviour:
   m_ObjectHideFlags: 0
