@@ -320,6 +320,7 @@ GameObject:
   - component: {fileID: 6219435257614030707}
   - component: {fileID: 4265719016347620000}
   - component: {fileID: 7801203672889060677}
+  - component: {fileID: 5411335623501692582}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -582,3 +583,17 @@ MonoBehaviour:
   _input: {fileID: 5003531605014777333}
   _movement: {fileID: 2463871125583384161}
   _spriteRenderer: {fileID: 8505972898426169076}
+--- !u!114 &5411335623501692582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8192485488344172728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bce7a73f53b7d9e43a05b8129846cd68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
+  _maxHealth: 1
+  _respawnPlayer: {fileID: 0}

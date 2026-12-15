@@ -180,7 +180,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 3
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 4442335145826296949, guid: 7517914a521212e48ac1f61a60230fc6, type: 3}
+  m_Sprite: {fileID: 8596640243658272642, guid: ebce6fdbf78be004ca25d0fa7cfb9aa2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -257,15 +257,15 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: -0.0041828156, y: 0.071116924}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.62, y: 1.51}
+    oldSize: {x: 3.6, y: 3.6}
     newSize: {x: 3.24, y: 3.02}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.62, y: 1.51}
+  m_Size: {x: 1.2100334, y: 2.1877012}
   m_EdgeRadius: 0
