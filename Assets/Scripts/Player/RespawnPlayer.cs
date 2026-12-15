@@ -26,16 +26,27 @@ public class RespawnPlayer : MonoBehaviour
         if(_currentRespawnPoint != null)
         {
             _previousRespawnPoint = _currentRespawnPoint;
-            _previousRespawnPoint.GetComponent<Renderer>().material.color = Color.blue;
+            _previousRespawnPoint.GetComponent<SpriteRenderer>().color = Color.blue;
         }
-        spawnPoint.GetComponent<Renderer>().material.color = Color.cyan;
+        spawnPoint.GetComponent<SpriteRenderer>().color = Color.cyan;
         _currentRespawnPoint = spawnPoint;
     }
 
     public void PlayerRespawn()
     {
         _playerHealth.ResetHealth();
+        ResetRotation(_playerHealth.transform);
         _playerHealth.transform.gameObject.SetActive(true);
         _playerHealth.transform.position = _currentRespawnPoint.transform.position;
     }
+
+    private void ResetRotation(Transform parent)
+    {
+        parent.localRotation = Quaternion.identity;
+
+        foreach(Transform child in parent)
+        {
+            ResetRotation(child);
+        }
+    }    
 }
