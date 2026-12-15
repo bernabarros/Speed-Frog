@@ -272,18 +272,8 @@ public class RotativeMovement : MonoBehaviour
         {
             Vector2 attachedNormal = groundNormalOG;
             Vector2 jumpDir;
+
             if (Vector2.Dot(attachedNormal, Vector2.up) < 0.001f &&
-                movementInput.x > 0.5f && movementInput.y > 0.1f ||
-                Vector2.Dot(attachedNormal, Vector2.up) < 0.001f && movementInput.x < -0.5f && movementInput.y > 0.1f)
-            {
-                jumpDir = (Vector2.up+attachedNormal).normalized;
-            }
-            else if (Vector2.Dot(attachedNormal, Vector2.up) < 0.001f &&
-                movementInput.x > 0.5f || Vector2.Dot(attachedNormal, Vector2.up) < 0.001f && movementInput.x < -0.5f)
-            {
-                jumpDir = attachedNormal;
-            }
-            else if (Vector2.Dot(attachedNormal, Vector2.up) < 0.001f &&
                 movementInput.y < -0.1f)
             {
                 jumpDir = Vector2.down;
@@ -291,6 +281,10 @@ public class RotativeMovement : MonoBehaviour
             else
             {
                 jumpDir = Vector2.up;
+
+                Vector2 velocity = _rigidbody2D.linearVelocity;
+                velocity.x = _movementSpeed * movementInput.normalized.x;
+                _rigidbody2D.linearVelocity = velocity;
             }
 
             grapplingHook.DetachForJump();
