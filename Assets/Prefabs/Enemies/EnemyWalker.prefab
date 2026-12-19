@@ -109,6 +109,7 @@ GameObject:
   - component: {fileID: 8564251179916707574}
   - component: {fileID: 3003169522750708633}
   - component: {fileID: 6846442528989716052}
+  - component: {fileID: 4959569023651072122}
   m_Layer: 7
   m_Name: Self
   m_TagString: Untagged
@@ -269,3 +270,16 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.2100334, y: 2.1877012}
   m_EdgeRadius: 0
+--- !u!114 &4959569023651072122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8261845924084811065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f26daf0266a2aa34f88529831930f1ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageDealer
+  _damage: 1

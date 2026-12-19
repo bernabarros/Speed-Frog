@@ -27,8 +27,10 @@ public class RespawnPlayer : MonoBehaviour
         {
             _previousRespawnPoint = _currentRespawnPoint;
             _previousRespawnPoint.GetComponent<SpriteRenderer>().color = Color.blue;
+            _previousRespawnPoint.GetComponent<SpawnPoint>().GetLightSource().SetActive(false);
         }
         spawnPoint.GetComponent<SpriteRenderer>().color = Color.cyan;
+         _previousRespawnPoint.GetComponent<SpawnPoint>().GetLightSource().SetActive(true);
         _currentRespawnPoint = spawnPoint;
     }
 
