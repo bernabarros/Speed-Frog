@@ -14,7 +14,7 @@ public class GrapplingHook : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float _unattachedVisualScale = 0.25f;
     [SerializeField, Min(0.01f)] private float _lineExtendSpeed = 40f;
     [SerializeField, Min(0.01f)] private float _wallLineExtendSpeed = 250f;
-    
+
     [SerializeField] private float _surfaceSkin = 0.02f;
 
     [SerializeField] private int _grappleDamage = 1;
@@ -211,7 +211,7 @@ public class GrapplingHook : MonoBehaviour
         launchDirection = direction;
         anchor = hit.point;
         surfaceNormal = hit.normal.sqrMagnitude > 0.0001f ? hit.normal.normalized : -direction;
-        isLaunchTarget = hit.collider.isTrigger || !IsWallSurface(surfaceNormal);
+        isLaunchTarget = hit.collider.isTrigger || !IsAttachableSurface(surfaceNormal);
         if (!isLaunchTarget)
         {
             movement.AttachToSurface(surfaceNormal);
@@ -253,9 +253,13 @@ public class GrapplingHook : MonoBehaviour
              + _surfaceSkin;
     }
 
-    private bool IsWallSurface(Vector2 normal)
+    private bool IsAttachableSurface(Vector2 normal)
     {
-        return Mathf.Abs(Vector2.Dot(normal, Physics2D.gravity.normalized)) <= _wallNormalTolerance;
+        Vector2 gravity = Physics2D.gravity.normalized;
+        bool isWall = Mathf.Abs(Vector2.Dot(normal, gravity)) <= _wallNormalTolerance;
+        bool isCeiling = Vector2.Dot(normal, gravity) > 0.7f;
+
+        return isWall || isCeiling;
     }
 
     private static bool HasGrapplingTag(Transform target)
