@@ -3,14 +3,15 @@ using UnityEngine;
 public class RespawnPlayer : MonoBehaviour
 {
     [SerializeField] private PlayerHealth _playerHealth;
-    [SerializeField] private GameObject _currentRespawnPoint;
-    private GameObject _previousRespawnPoint;
+    [SerializeField] private SpawnPoint _currentRespawnPoint;
+    //private GameObject _previousRespawnPoint;
 
+/*
     private void Awake()
     {
         _playerHealth = FindFirstObjectByType<PlayerHealth>();
     }
-
+*/
     private void OnEnable()
     {
         _playerHealth.OnPlayerDeath += PlayerRespawn;
@@ -21,16 +22,13 @@ public class RespawnPlayer : MonoBehaviour
         _playerHealth.OnPlayerDeath -= PlayerRespawn;
     }
 
-    public void SetRespawnPoint(GameObject spawnPoint)
+    public void SetRespawnPoint(SpawnPoint spawnPoint)
     {
         if(_currentRespawnPoint != null)
         {
-            _previousRespawnPoint = _currentRespawnPoint;
-            _previousRespawnPoint.GetComponent<SpriteRenderer>().color = Color.blue;
-            _previousRespawnPoint.GetComponent<SpawnPoint>().GetLightSource().SetActive(false);
+            _currentRespawnPoint.DeactivateSpawnPoint();
         }
-        spawnPoint.GetComponent<SpriteRenderer>().color = Color.cyan;
-         _previousRespawnPoint.GetComponent<SpawnPoint>().GetLightSource().SetActive(true);
+        
         _currentRespawnPoint = spawnPoint;
     }
 
@@ -41,7 +39,7 @@ public class RespawnPlayer : MonoBehaviour
         _playerHealth.transform.gameObject.SetActive(true);
         _playerHealth.transform.position = _currentRespawnPoint.transform.position;
     }
-
+    
     private void ResetRotation(Transform parent)
     {
         parent.localRotation = Quaternion.identity;

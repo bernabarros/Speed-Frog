@@ -1658,6 +1658,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fa1c47ed735adf94e8841123a1428545, type: 3}
+--- !u!114 &370229079 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5411335623501692582, guid: fa1c47ed735adf94e8841123a1428545, type: 3}
+  m_PrefabInstance: {fileID: 370229078}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bce7a73f53b7d9e43a05b8129846cd68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
 --- !u!1 &379941227
 GameObject:
   m_ObjectHideFlags: 0
@@ -2182,6 +2193,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpawnPoint1
       objectReference: {fileID: 0}
+    - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
+      propertyPath: _lightSource
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
+      propertyPath: _respawnPlayer
+      value: 
+      objectReference: {fileID: 2001272126}
     - target: {fileID: 7637499035929811779, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2.04
@@ -2304,7 +2323,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 10.033334, y: 4.233333}
+    oldSize: {x: 1, y: 1}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
@@ -2380,7 +2399,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 0.6679245, g: 0.6679245, b: 0.6679245, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2388,7 +2407,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
 --- !u!61 &600450932 stripped
 BoxCollider2D:
@@ -5001,6 +5020,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpawnPoint2
       objectReference: {fileID: 0}
+    - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
+      propertyPath: _respawnPlayer
+      value: 
+      objectReference: {fileID: 2001272126}
     - target: {fileID: 7637499035929811779, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
       propertyPath: m_LocalPosition.x
       value: 90.98151
@@ -7325,7 +7348,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7237d95b0acc0414baffa616f44ba70b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RespawnPlayer
-  _playerHealth: {fileID: 0}
+  _playerHealth: {fileID: 370229079}
   _currentRespawnPoint: {fileID: 0}
 --- !u!1001 &2001674752
 PrefabInstance:

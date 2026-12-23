@@ -1,17 +1,16 @@
 using System;
 using UnityEngine;
 
-public class PlayerHealth : MonoBehaviour, ICheckpointActivator
+public class PlayerHealth : MonoBehaviour
 {
     [SerializeField] private int _maxHealth = 1;
-    [SerializeField] private RespawnPlayer _respawnPlayer;
+    //[SerializeField] private RespawnPlayer _respawnPlayer;
     private int _currentHealth;
-
     public event Action OnPlayerDeath;
 
     void Awake()
     {
-        _respawnPlayer = FindFirstObjectByType<RespawnPlayer>();
+        //_respawnPlayer = FindFirstObjectByType<RespawnPlayer>();
 
         _currentHealth = _maxHealth;
     }
@@ -40,9 +39,10 @@ public class PlayerHealth : MonoBehaviour, ICheckpointActivator
 
         OnPlayerDeath?.Invoke();
     }
-
+    /*
     public void ActivateCheckpoint(GameObject spawnPoint)
     {
         _respawnPlayer.SetRespawnPoint(spawnPoint);
     }
+    */
 }

@@ -2828,7 +2828,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7237d95b0acc0414baffa616f44ba70b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RespawnPlayer
-  _playerHealth: {fileID: 0}
+  _playerHealth: {fileID: 1877810592}
   _currentRespawnPoint: {fileID: 0}
 --- !u!4 &171910004
 Transform:
@@ -15040,6 +15040,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
+      propertyPath: _respawnPlayer
+      value: 
+      objectReference: {fileID: 171910003}
     - target: {fileID: 7637499035929811779, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.4899998
@@ -26703,6 +26707,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8013270698485009738, guid: fa1c47ed735adf94e8841123a1428545, type: 3}
   m_PrefabInstance: {fileID: 1877810590}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1877810592 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5411335623501692582, guid: fa1c47ed735adf94e8841123a1428545, type: 3}
+  m_PrefabInstance: {fileID: 1877810590}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bce7a73f53b7d9e43a05b8129846cd68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
 --- !u!1 &1890437744
 GameObject:
   m_ObjectHideFlags: 0
@@ -30185,6 +30200,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
+      propertyPath: _respawnPlayer
+      value: 
+      objectReference: {fileID: 171910003}
     - target: {fileID: 7637499035929811779, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
       propertyPath: m_LocalPosition.x
       value: -26.51
