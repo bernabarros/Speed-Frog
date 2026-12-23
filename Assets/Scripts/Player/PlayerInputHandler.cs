@@ -3,9 +3,14 @@ using UnityEngine.InputSystem;
 
 public class PlayerInputHandler : MonoBehaviour
 {
+    [SerializeField] private InputActionAsset _inputActions;
+
     [SerializeField] private InputActionReference _movementInput;
     [SerializeField] private InputActionReference _jumpAction;
     [SerializeField] private InputActionReference _grappleAction;
+    [SerializeField] private InputActionReference _pauseMenuAction;
+
+    [SerializeField] private PauseMenu _pauseMenu;
 
     [SerializeField] private RotativeMovement _rotativeMovement;
     [SerializeField] private GrapplingHook _grapplingHook;
@@ -14,6 +19,7 @@ public class PlayerInputHandler : MonoBehaviour
 
     void Start()
     {
+        SwitchToGameplay();
         _rotativeMovement = GetComponent<RotativeMovement>();
         _grapplingHook = GetComponent<GrapplingHook>();
         previousMovBeforeZero = Vector2.right;
@@ -40,10 +46,27 @@ public class PlayerInputHandler : MonoBehaviour
         {
             _grapplingHook.UseGrapple(previousMovBeforeZero);
         }
+
+        if( _pauseMenuAction.action.triggered)
+        {
+            _pauseMenu.TogglePause();
+        }
     }
 
     public Vector2 GetMovementInput()
     {
         return _movementInput.action.ReadValue<Vector2>();
+    }
+
+    public void SwitchToUI()
+    {
+        _inputActions.FindActionMap("Player").Disable();
+        _inputActions.FindActionMap("UI").Enable();
+    }
+
+    public void SwitchToGameplay()
+    {
+        _inputActions.FindActionMap("UI").Disable();
+        _inputActions.FindActionMap("Player").Enable();
     }
 }
