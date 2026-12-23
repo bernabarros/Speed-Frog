@@ -1747,6 +1747,10 @@ PrefabInstance:
       propertyPath: _pauseMenuAction
       value: 
       objectReference: {fileID: -4360261802371164314, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+    - target: {fileID: 5600200506091094493, guid: fa1c47ed735adf94e8841123a1428545, type: 3}
+      propertyPath: m_Direction
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6219435257614030707, guid: fa1c47ed735adf94e8841123a1428545, type: 3}
       propertyPath: scoreText
       value: 
@@ -1798,6 +1802,10 @@ PrefabInstance:
     - target: {fileID: 8192485488344172728, guid: fa1c47ed735adf94e8841123a1428545, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 9008250175206618398, guid: fa1c47ed735adf94e8841123a1428545, type: 3}
+      propertyPath: m_SortingOrder
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7282,10 +7290,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6846442528989716052, guid: f1f12942683094c4d800daef9f9b3b55, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 8534230872402543226, guid: f1f12942683094c4d800daef9f9b3b55, type: 3}
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 8596640243658272642, guid: ebce6fdbf78be004ca25d0fa7cfb9aa2, type: 3}
+    - target: {fileID: 8564251179916707574, guid: f1f12942683094c4d800daef9f9b3b55, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
