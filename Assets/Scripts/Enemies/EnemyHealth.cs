@@ -11,6 +11,8 @@ public class EnemyHealth : MonoBehaviour
 
     [SerializeField] private Color _flashColor = Color.red;
     [SerializeField] private float _flashInterval = 0.1f;
+
+    [SerializeField] private GameObject _mainObject;
     private int _currentHealth;
     private float _nextDamageTime;
 
@@ -95,6 +97,6 @@ public class EnemyHealth : MonoBehaviour
     public void EnemyDeath()
     {
         _scoreSystem.AddScore(20);
-        Destroy(transform.root.gameObject);
+        Destroy(_mainObject);
     }
 }

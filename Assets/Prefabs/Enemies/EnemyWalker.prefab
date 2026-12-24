@@ -224,6 +224,7 @@ MonoBehaviour:
   _damageCooldown: 1
   _flashColor: {r: 1, g: 0, b: 0, a: 1}
   _flashInterval: 0.1
+  _mainObject: {fileID: 1561562736899587201}
 --- !u!114 &2080439281152649590
 MonoBehaviour:
   m_ObjectHideFlags: 0
