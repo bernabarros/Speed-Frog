@@ -37,7 +37,7 @@ public class RespawnPlayer : MonoBehaviour
         _playerHealth.ResetHealth();
         ResetRotation(_playerHealth.transform);
         _playerHealth.transform.gameObject.SetActive(true);
-        _playerHealth.transform.position = _currentRespawnPoint.transform.position;
+        _playerHealth.transform.position = new Vector3(_currentRespawnPoint.transform.position.x, _currentRespawnPoint.transform.position.y, _playerHealth.transform.position.z);
     }
     
     private void ResetRotation(Transform parent)

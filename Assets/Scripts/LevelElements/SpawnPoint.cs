@@ -55,6 +55,7 @@ public class SpawnPoint : MonoBehaviour
     {
         _isActive = true;
         _spriteRenderer.color = Color.cyan;
+        _lightSource.SetActive(true);
 
         OnSpawnPointActivated?.Invoke(this);
     }
@@ -62,6 +63,7 @@ public class SpawnPoint : MonoBehaviour
     public void DeactivateSpawnPoint()
     {
         _isActive = false;
+        _lightSource.SetActive(false);
         _spriteRenderer.color = Color.blue;
     }
 }

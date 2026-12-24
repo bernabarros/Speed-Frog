@@ -44,6 +44,7 @@ public class GrappleColliderToggle : MonoBehaviour
                 }
 
                 collider.enabled = false;
+                collider.GetComponentInChildren<Renderer>().enabled = false;
             }
         }
 
@@ -70,6 +71,7 @@ public class GrappleColliderToggle : MonoBehaviour
             if (state.Key != null)
             {
                 state.Key.enabled = state.Value;
+                state.Key.GetComponentInChildren<Renderer>().enabled = state.Value;
             }
         }
 
