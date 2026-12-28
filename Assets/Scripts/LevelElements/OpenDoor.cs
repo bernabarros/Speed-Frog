@@ -30,7 +30,14 @@ public class OpenDoor : MonoBehaviour
 
     private void Open()
     {
-        _spriteRenderer.enabled = false;
+        if (_spriteRenderer != null)
+        {
+            _spriteRenderer.enabled = false;
+        }
+        else
+        {
+            GetComponentInChildren<MeshRenderer>().enabled = false;
+        }
         _boxCollider2D.enabled = false;
     }
 }

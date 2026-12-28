@@ -22,7 +22,10 @@ public class Switch : MonoBehaviour
         }
         
         _switchStatus = true;
-        _spriteRenderer.color = onColor;
+        if (_spriteRenderer != null)
+        {
+            _spriteRenderer.color = onColor;
+        }
 
         OnSwitchActivated?.Invoke();
     }

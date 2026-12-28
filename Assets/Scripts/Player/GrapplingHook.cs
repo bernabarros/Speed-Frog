@@ -39,6 +39,7 @@ public class GrapplingHook : MonoBehaviour
     private bool isExtendingLine;
     private bool isRetractingLine;
     private readonly List<RaycastHit2D> hitResults = new List<RaycastHit2D>();
+    private readonly HashSet<Collider2D> hitEffectsAppliedWhileHeld = new HashSet<Collider2D>();
 
     public bool IsPulling => isGrappling;
     public bool IsAttached => isAttached;
@@ -114,6 +115,7 @@ public class GrapplingHook : MonoBehaviour
         if (!aiming)
         {
             isShowingEnableTarget = false;
+            hitEffectsAppliedWhileHeld.Clear();
         }
 
         bool shouldAim = aiming && !isGrappling && !isAttached;
@@ -182,20 +184,24 @@ public class GrapplingHook : MonoBehaviour
             return;
         }
 
-        Switch hitSwitch = hit.collider.GetComponentInParent<Switch>();
-        if (hitSwitch != null)
+        if (hitEffectsAppliedWhileHeld.Add(hit.collider))
         {
-            hitSwitch.Activate();
+            Switch hitSwitch = hit.collider.GetComponentInParent<Switch>();
+            if (hitSwitch != null)
+            {
+                hitSwitch.Activate();
+            }
+
+            EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
+
+            if (enemy != null)
+            {
+                enemy.TakeDamage(_grappleDamage);
+            }
+
+            colliderToggle.HandleGrappleHit(hit.collider);
         }
 
-        EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
-
-        if (enemy != null)
-        {
-            enemy.TakeDamage(_grappleDamage);
-        }
-
-        colliderToggle.HandleGrappleHit(hit.collider);
         isShowingEnableTarget = colliderToggle.IsEnableTarget(hit.collider.transform);
         if (isShowingEnableTarget)
         {

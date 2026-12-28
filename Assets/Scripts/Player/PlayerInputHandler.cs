@@ -42,7 +42,7 @@ public class PlayerInputHandler : MonoBehaviour
         bool grappleHeld = _grappleAction.action.IsPressed();
         _grapplingHook.SetAimState(previousMovBeforeZero, grappleHeld);
 
-        if (_grappleAction.action.triggered)
+        if (grappleHeld)
         {
             _grapplingHook.UseGrapple(previousMovBeforeZero);
         }
