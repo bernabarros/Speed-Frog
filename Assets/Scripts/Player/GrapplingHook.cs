@@ -236,6 +236,19 @@ public class GrapplingHook : MonoBehaviour
         isAttached = false;
     }
 
+    public void CancelGrapple()
+    {
+        isGrappling = false;
+        isAttached = false;
+        isLaunchTarget = false;
+        isAiming = false;
+        isShowingEnableTarget = false;
+        isExtendingLine = false;
+        isRetractingLine = false;
+        hitEffectsAppliedWhileHeld.Clear();
+        _lR.enabled = false;
+    }
+
     private void StopBody()
     {
         rb.linearVelocity = Vector2.zero;

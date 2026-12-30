@@ -3,7 +3,6 @@ using UnityEngine;
 public class SpriteRotationPlayer : MonoBehaviour
 {
     private SpriteRenderer _sR;
-    private bool canFlip = true;
 
     private void Awake()
     {

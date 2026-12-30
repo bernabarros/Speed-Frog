@@ -17,8 +17,16 @@ public class PlayerInputHandler : MonoBehaviour
 
     private Vector2 previousMovBeforeZero;
 
+    public void SetInputActions(InputActionAsset inputActions)
+    {
+        _inputActions = inputActions;
+    }
+
     void Start()
     {
+        if (_inputActions == null && _pauseMenuAction != null)
+            _inputActions = _pauseMenuAction.action.actionMap.asset;
+
         SwitchToGameplay();
         _rotativeMovement = GetComponent<RotativeMovement>();
         _grapplingHook = GetComponent<GrapplingHook>();
@@ -47,10 +55,12 @@ public class PlayerInputHandler : MonoBehaviour
             _grapplingHook.UseGrapple(previousMovBeforeZero);
         }
 
-        if( _pauseMenuAction.action.triggered)
-        {
+        bool pauseTriggered = _pauseMenuAction.action.triggered;
+        InputAction cancelAction = _inputActions.FindAction("UI/Cancel");
+        bool cancelTriggered = cancelAction.triggered;
+
+        if (pauseTriggered || cancelTriggered)
             _pauseMenu.TogglePause();
-        }
     }
 
     public Vector2 GetMovementInput()
@@ -60,13 +70,19 @@ public class PlayerInputHandler : MonoBehaviour
 
     public void SwitchToUI()
     {
-        _inputActions.FindActionMap("Player").Disable();
-        _inputActions.FindActionMap("UI").Enable();
+        InputActionMap playerMap = _inputActions.FindActionMap("Player");
+        InputActionMap uiMap = _inputActions.FindActionMap("UI");
+
+        playerMap.Disable();
+        uiMap.Enable();
     }
 
     public void SwitchToGameplay()
     {
-        _inputActions.FindActionMap("UI").Disable();
-        _inputActions.FindActionMap("Player").Enable();
+        InputActionMap uiMap = _inputActions.FindActionMap("UI");
+        InputActionMap playerMap = _inputActions.FindActionMap("Player");
+
+        uiMap.Disable();
+        playerMap.Enable();
     }
 }

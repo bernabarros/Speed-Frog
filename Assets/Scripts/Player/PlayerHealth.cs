@@ -6,6 +6,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private int _maxHealth = 1;
     //[SerializeField] private RespawnPlayer _respawnPlayer;
     private int _currentHealth;
+    private bool _isDying;
     public event Action OnPlayerDeath;
 
     void Awake()
@@ -17,6 +18,9 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage)
     {
+        if (_isDying)
+            return;
+
         _currentHealth -= damage;
 
         if(_currentHealth <= 0)
@@ -27,17 +31,23 @@ public class PlayerHealth : MonoBehaviour
 
 
     public void ResetHealth()
-
     {
         _currentHealth = _maxHealth;
     }
 
-
     public void PlayerDeath()
     {
-        gameObject.SetActive(false);
+        if (_isDying)
+            return;
 
+        _isDying = true;
         OnPlayerDeath?.Invoke();
+    }
+
+    public void CompleteRespawn()
+    {
+        _currentHealth = _maxHealth;
+        _isDying = false;
     }
     /*
     public void ActivateCheckpoint(GameObject spawnPoint)

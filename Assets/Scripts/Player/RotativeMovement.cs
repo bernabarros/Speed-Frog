@@ -12,6 +12,7 @@ public class RotativeMovement : MonoBehaviour
 
     [SerializeField] private float _gravityStrength = 9.81f;
     [SerializeField] private float _groundCheckDistance = 0.2f;
+    [SerializeField, Min(0f)] private float _maximumGroundCheckDistance = 1f;
     [SerializeField] private float _groundProbeOffset = 0.3f;
     [SerializeField] private float _groundSnapForce = 3f;
     [SerializeField] private float _rotationSpeed = 360f;
@@ -26,13 +27,12 @@ public class RotativeMovement : MonoBehaviour
 
     private PlayerInputHandler input;
     private GrapplingHook grapplingHook;
-    private SpriteRotationPlayer _sprRot;
+    private SpriteRotationPlayer sprRot;
     private float horizontalInput;
     private Vector2 groundNormalOG;
     private Vector2 startingGravityDirection;
     private float startingRotation;
     private bool isJumping;
-    private bool isGrappleJumping;
     private bool isGrounded;
     private float oneSideProbeDuration;
 
@@ -46,7 +46,7 @@ public class RotativeMovement : MonoBehaviour
     {
         input = GetComponent<PlayerInputHandler>();
         grapplingHook = GetComponent<GrapplingHook>();
-        _sprRot = GetComponentInChildren<SpriteRotationPlayer>();
+        sprRot = GetComponentInChildren<SpriteRotationPlayer>();
         groundNormalOG = transform.up; // direção de cima inicial
         startingGravityDirection = Physics2D.gravity.normalized; // o mesmo só que para gravidade
         startingRotation = _rigidbody2D.rotation;
@@ -55,7 +55,7 @@ public class RotativeMovement : MonoBehaviour
     private void Update()
     {
         horizontalInput = input.GetMovementInput().x;
-        _sprRot.FlipSprite(horizontalInput, isGrounded);
+        sprRot.FlipSprite(horizontalInput, isGrounded);
     }
 
     private void FixedUpdate()
@@ -70,20 +70,21 @@ public class RotativeMovement : MonoBehaviour
 
     private void HandleMovement()
     {
-        bool touchingGround = TryGetGroundNormal(out Vector2 groundNormal, out bool onlyOneSideProbeHit);
+        bool touchingGround = TryGetGroundNormal(out Vector2 groundNormal, out bool noProbesHit);
         if (isJumping && touchingGround && Vector2.Dot(_rigidbody2D.linearVelocity, groundNormal) <= 0f)
         {
             isJumping = false;
-            isGrappleJumping = false;
         }
 
         bool gravityPullsAwayFromSurface = Vector2.Dot(startingGravityDirection, groundNormal) > 0f; // verifica se o player está a ser empurrado para fora da superfície
         // e assim calcula o produto escalar entre as gravidades
 
         bool isIdle = Mathf.Approximately(horizontalInput, 0f);
-        isGrounded = touchingGround && !isJumping && !(isIdle && gravityPullsAwayFromSurface); // se estiver agarrado numa parede e saltar cai
+        isGrounded = touchingGround && !isJumping && !(isIdle && gravityPullsAwayFromSurface); // em superfícies onde a gravidade afasta o jogador, só mantém contacto enquanto há movimento
 
         if (isGrounded) groundNormalOG = groundNormal;
+
+        Vector2 airHorizontalDirection = new Vector2(-startingGravityDirection.y, startingGravityDirection.x);
 
         if (isGrounded)
         {
@@ -103,7 +104,7 @@ public class RotativeMovement : MonoBehaviour
         if (horizontalInput != 0f)
         {
             Vector2 velocity = _rigidbody2D.linearVelocity;
-            Vector2 tangent = isGrounded ? GetSurfaceTangent(groundNormalOG) : transform.right;
+            Vector2 tangent = isGrounded ? GetSurfaceTangent(groundNormalOG) : airHorizontalDirection;
             float currentSpeed = Vector2.Dot(velocity, tangent);
             float inputDirection = Mathf.Sign(horizontalInput);
             float acceleratedSpeed = currentSpeed;
@@ -120,7 +121,7 @@ public class RotativeMovement : MonoBehaviour
                     acceleratedSpeed = inputDirection * _movementSpeed;
             }
 
-            Vector2 normal = isGrounded ? groundNormalOG : (Vector2)transform.up;
+            Vector2 normal = isGrounded ? groundNormalOG : -startingGravityDirection;
             Vector2 normalVelocity = normal * Vector2.Dot(velocity, normal);
             _rigidbody2D.linearVelocity = tangent * acceleratedSpeed + normalVelocity; // velocidade consoante a superficie
         }
@@ -135,12 +136,11 @@ public class RotativeMovement : MonoBehaviour
 
         if (!isGrounded)
         {
-            Vector2 horizontalDirection = new Vector2(-startingGravityDirection.y, startingGravityDirection.x);
-            float horizontalSpeed = Vector2.Dot(_rigidbody2D.linearVelocity, horizontalDirection);
-            SetVelocityAlong(horizontalDirection, horizontalSpeed * Mathf.Exp(-_airDragRate * Time.fixedDeltaTime));
+            float horizontalSpeed = Vector2.Dot(_rigidbody2D.linearVelocity, airHorizontalDirection);
+            SetVelocityAlong(airHorizontalDirection, horizontalSpeed * Mathf.Exp(-_airDragRate * Time.fixedDeltaTime));
         }
 
-        if (onlyOneSideProbeHit)
+        if (noProbesHit)
         {
             oneSideProbeDuration += Time.fixedDeltaTime;
             if (oneSideProbeDuration >= _returnToNormalDelay)
@@ -210,9 +210,8 @@ public class RotativeMovement : MonoBehaviour
         return groundNormal * Vector2.Dot(gravity, groundNormal);
     }
 
-    private bool TryGetGroundNormal(out Vector2 groundNormal, out bool onlyOneSideProbeHit) // tem 3 probes por baixo do jogador
-    // um no centro os outros dois nos lados, se um dos lados estiver no chão e o do meio não,
-    // rodar lentamente o player
+    private bool TryGetGroundNormal(out Vector2 groundNormal, out bool noProbesHit) // tem 3 probes por baixo do jogador
+    // um no centro e os outros dois nos lados; rodar lentamente apenas sem qualquer contacto
     {
         Vector2 gravityDirection = GetRotatedGravityDirection();
         Vector2 center = _groundCheck.position;
@@ -220,48 +219,56 @@ public class RotativeMovement : MonoBehaviour
         bool centerGrounded = TryGetGroundHit(center, gravityDirection, out RaycastHit2D centerHit);
         bool leftGrounded = TryGetGroundHit(center - side, gravityDirection, out RaycastHit2D leftHit);
         bool rightGrounded = TryGetGroundHit(center + side, gravityDirection, out RaycastHit2D rightHit);
-        onlyOneSideProbeHit = !centerGrounded && leftGrounded != rightGrounded;
+        noProbesHit = !centerGrounded && !leftGrounded && !rightGrounded;
 
-        if (centerGrounded)
-        {
-            groundNormal = centerHit.normal;
-            return true;
-        }
-
-        if (!leftGrounded && !rightGrounded)
+        if (noProbesHit)
         {
             groundNormal = groundNormalOG;
             return false;
         }
 
-        bool useLeft = leftGrounded && (!rightGrounded || leftHit.distance <= rightHit.distance);
-        groundNormal = (useLeft ? leftHit : rightHit).normal;
+        RaycastHit2D closestHit = default;
+        float closestDistance = float.PositiveInfinity;
+        if (centerGrounded)
+        {
+            closestHit = centerHit;
+            closestDistance = centerHit.distance;
+        }
+        if (leftGrounded && leftHit.distance < closestDistance)
+        {
+            closestHit = leftHit;
+            closestDistance = leftHit.distance;
+        }
+        if (rightGrounded && rightHit.distance < closestDistance)
+            closestHit = rightHit;
+
+        groundNormal = closestHit.normal;
         return true;
     }
 
     private bool TryGetGroundHit(Vector2 origin, Vector2 gravityDirection, out RaycastHit2D hit) // helper para trygetgroundnormal
     {
-        hit = Physics2D.Raycast(origin, gravityDirection, _groundCheckDistance, _groundLayer);
+        hit = Physics2D.Raycast(origin, gravityDirection, GetGroundProbeDistance(), _groundLayer);
         return hit && Vector2.Dot(hit.normal, -gravityDirection) > 0f;
+    }
+
+    private float GetGroundProbeDistance()
+    {
+        float tangentSpeed = Mathf.Abs(Vector2.Dot(
+            _rigidbody2D.linearVelocity,
+            GetSurfaceTangent(groundNormalOG)));
+        float maximumDistance = Mathf.Max(_groundCheckDistance, _maximumGroundCheckDistance);
+        return Mathf.Min(_groundCheckDistance + tangentSpeed * Time.fixedDeltaTime, maximumDistance);
     }
 
     private Vector2 GetRotatedGravityDirection() // método para receber a direção da gravidade rodada, para que o player se mova consoante a superfície
         => Quaternion.Euler(0f, 0f, _rigidbody2D.rotation - startingRotation) * startingGravityDirection;
 
     public void Jump(Vector2 movementInput)
-    /// o salto quando agarrado a uma parede funciona assim,
-    /// se o jogador não tiver nenhuma direção no analógico,
-    /// apenas salta para cima.
+    /// ao saltar agarrado, uma superfície com a normal horizontal ou para baixo e input para baixo
+    /// faz o jogador saltar para baixo. Nos restantes casos, salta para cima
     /// 
-    /// caso tiver direção esquerda/direita,
-    /// vai diretamente para essa direção.
-    /// 
-    /// caso isso + cima,
-    /// vai para cima com a direção em especifico,
-    /// e tem menos salto que se fosse só para cima.
-    /// 
-    /// caso a direção for abaixo,
-    /// vai diretamente abaixo. (capitão óbvio)
+    /// input esquerda/direita também define a velocidade horizontal.
     {
         if (grapplingHook.IsPulling)
         {
@@ -290,7 +297,6 @@ public class RotativeMovement : MonoBehaviour
             grapplingHook.DetachForJump();
             _rigidbody2D.rotation = startingRotation;
             groundNormalOG = -startingGravityDirection;
-            isGrappleJumping = true;
             isJumping = true;
             _rigidbody2D.AddForce(jumpDir * _jumpForce, ForceMode2D.Impulse);
             return;
@@ -309,6 +315,15 @@ public class RotativeMovement : MonoBehaviour
     {
         Vector2 tangent = GetSurfaceTangent(groundNormalOG);
         return Vector2.Dot(_rigidbody2D.linearVelocity, tangent);
+    }
+
+    public void ResetMovementState()
+    {
+        horizontalInput = 0f;
+        groundNormalOG = transform.up;
+        isJumping = false;
+        isGrounded = false;
+        oneSideProbeDuration = 0f;
     }
 
 
@@ -331,7 +346,7 @@ public class RotativeMovement : MonoBehaviour
     private void DrawGroundProbe(Vector2 origin, Vector2 gravityDirection)
     {
         bool validHit = TryGetGroundHit(origin, gravityDirection, out RaycastHit2D hit);
-        Vector2 end = hit.collider != null ? hit.point : origin + gravityDirection * _groundCheckDistance;
+        Vector2 end = hit.collider != null ? hit.point : origin + gravityDirection * GetGroundProbeDistance();
 
         Gizmos.color = validHit ? Color.green : Color.red;
         Gizmos.DrawLine(origin, end);
