@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections;
 
 public class MainMenu : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button[] _btns;
     [SerializeField] private GameObject _levelSelectScreen;
     [SerializeField] private GameObject _mainMenuScreen;
+    [SerializeField] private Animator _fadeScreen;
+    [SerializeField] private float _fadeDuration = 0.3f;
 
     private void Start()
     {
@@ -33,7 +36,7 @@ public class MainMenu : MonoBehaviour
 
     public void LoadLevel(int levelIndex)
     {
-        SceneManager.LoadScene(levelIndex);
+        StartCoroutine(FadeAndLoadLevel(levelIndex));
     }
 
     public void ExitGame()
@@ -43,6 +46,13 @@ public class MainMenu : MonoBehaviour
         #else
             Application.Quit();
         #endif
+    }
+
+    IEnumerator FadeAndLoadLevel(int levelIndex)
+    {
+        _fadeScreen.SetTrigger("FadeOut");
+        yield return new WaitForSeconds(_fadeDuration);
+        SceneManager.LoadScene(levelIndex);
     }
 
     void Update()
