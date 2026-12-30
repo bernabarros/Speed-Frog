@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using System.Collections;
+using TMPro;
 
 public class PauseMenu : MonoBehaviour
 {
@@ -18,6 +19,7 @@ public class PauseMenu : MonoBehaviour
     
     [SerializeField] private InputActionAsset _inputActions;
     [SerializeField] private PlayerInputHandler _playerInputHandler;
+    [SerializeField] private Button[] _btns;
 
     private bool _isPaused;
     private RectTransform _pausePanelRect;
@@ -167,5 +169,20 @@ public class PauseMenu : MonoBehaviour
             ResumeGame();
         else
             PauseGame();
+    }
+
+    void Update()
+    {
+        foreach (Button btn in _btns)
+        {
+            if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == btn.gameObject)
+            {
+                btn.GetComponentInChildren<TMP_Text>().color = Color.darkGreen;
+            }
+            else
+            {
+                btn.GetComponentInChildren<TMP_Text>().color = Color.gray;
+            }
+        }
     }
 }

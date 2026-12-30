@@ -1,20 +1,39 @@
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using TMPro;
 
 public class MainMenu : MonoBehaviour
 {
-    [SerializeField] private int _levelIndex = 1;
-    [SerializeField] private Button newGameButton;
+    [SerializeField] private Button _newGameButton;
+    [SerializeField] private Button _firstLevelButton;
+    [SerializeField] private Button[] _btns;
+    [SerializeField] private GameObject _levelSelectScreen;
+    [SerializeField] private GameObject _mainMenuScreen;
 
     private void Start()
     {
-        newGameButton.Select();
+        _newGameButton.Select();
     }
     public void NewGame()
     {
-        SceneManager.LoadScene(_levelIndex);
+        _mainMenuScreen.SetActive(false);
+        _levelSelectScreen.SetActive(true);
+        EventSystem.current.SetSelectedGameObject(_firstLevelButton.gameObject);
+    }
+
+    public void BackToMenu()
+    {
+        _mainMenuScreen.SetActive(true);
+        _levelSelectScreen.SetActive(false);
+        EventSystem.current.SetSelectedGameObject(_newGameButton.gameObject);
+    }
+
+    public void LoadLevel(int levelIndex)
+    {
+        SceneManager.LoadScene(levelIndex);
     }
 
     public void ExitGame()
@@ -24,5 +43,20 @@ public class MainMenu : MonoBehaviour
         #else
             Application.Quit();
         #endif
+    }
+
+    void Update()
+    {
+        foreach (Button btn in _btns)
+        {
+            if (EventSystem.current != null && EventSystem.current.currentSelectedGameObject == btn.gameObject)
+            {
+                btn.GetComponentInChildren<TMP_Text>().color = Color.green;
+            }
+            else
+            {
+                btn.GetComponentInChildren<TMP_Text>().color = Color.gray;
+            }
+        }
     }
 }
