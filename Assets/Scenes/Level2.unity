@@ -6287,6 +6287,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
+      propertyPath: _checkSfx
+      value: 
+      objectReference: {fileID: 779516827}
+    - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
       propertyPath: _respawnPlayer
       value: 
       objectReference: {fileID: 813457548}
@@ -7216,6 +7220,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
+      propertyPath: _checkSfx
+      value: 
+      objectReference: {fileID: 779516827}
     - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
       propertyPath: _respawnPlayer
       value: 
@@ -17593,6 +17601,11 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!82 &779516827 stripped
+AudioSource:
+  m_CorrespondingSourceObject: {fileID: 898929141543343932, guid: fa1c47ed735adf94e8841123a1428545, type: 3}
+  m_PrefabInstance: {fileID: 1176506767}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &780120865
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18789,7 +18802,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RespawnPlayer
   _playerHealth: {fileID: 1937708011}
-  _currentRespawnPoint: {fileID: 0}
+  _currentRespawnPoint: {fileID: 1982589307}
   _pauseMenu: {fileID: 173628180}
   _respawnFadeDuration: 0.5
   _blackScreenHoldDuration: 0.2
@@ -23490,6 +23503,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
+      propertyPath: _checkSfx
+      value: 
+      objectReference: {fileID: 779516827}
     - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
       propertyPath: _respawnPlayer
       value: 
@@ -31054,6 +31071,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
+      propertyPath: _checkSfx
+      value: 
+      objectReference: {fileID: 779516827}
+    - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
       propertyPath: _respawnPlayer
       value: 
       objectReference: {fileID: 813457548}
@@ -31135,6 +31156,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
+      propertyPath: _checkSfx
+      value: 
+      objectReference: {fileID: 779516827}
     - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
       propertyPath: _respawnPlayer
       value: 
@@ -35139,6 +35164,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
+      propertyPath: _checkSfx
+      value: 
+      objectReference: {fileID: 779516827}
     - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
       propertyPath: _respawnPlayer
       value: 
@@ -44905,6 +44934,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
+      propertyPath: _checkSfx
+      value: 
+      objectReference: {fileID: 779516827}
+    - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
       propertyPath: _respawnPlayer
       value: 
       objectReference: {fileID: 813457548}
@@ -46866,6 +46899,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
+      propertyPath: _checkSfx
+      value: 
+      objectReference: {fileID: 779516827}
+    - target: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
       propertyPath: _respawnPlayer
       value: 
       objectReference: {fileID: 813457548}
@@ -46919,6 +46956,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7637499035929811779, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
   m_PrefabInstance: {fileID: 1982589304}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1982589307 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4783971314271660444, guid: 840e780a9afaa8e4199aeaba28a50406, type: 3}
+  m_PrefabInstance: {fileID: 1982589304}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eff704f322a9354468a3dc55a6a4b16c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnPoint
 --- !u!1 &1987161015
 GameObject:
   m_ObjectHideFlags: 0
