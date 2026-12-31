@@ -8,27 +8,30 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/SampleScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
-  - enabled: 0
-    path: Assets/Scenes/LevelArtPresent.unity
-    guid: b74fa5eb584a1294499ff423cbac051f
   - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 47bfcc6c69da00d44b7aa780af41e103
   - enabled: 1
-    path: Assets/Scenes/DinisTestScene.unity
-    guid: 0bd856b7873b1144e8ee7fc723495c7d
-  - enabled: 1
-    path: Assets/Scenes/TestLevel1.unity
-    guid: f54d21e6e98217d41a16eb847300f377
-  - enabled: 1
-    path: Assets/Scenes/TestLevel2.unity
-    guid: b27f4df7346e27c42b177d20738fa61f
-  - enabled: 1
-    path: Assets/Scenes/TestLevel3.unity
-    guid: b3b13d831eb865247889b5a363419e7a
+    path: Assets/Scenes/Level1.unity
+    guid: eddaf37e2b4ee4149bb7a14307eb8cba
   - enabled: 1
     path: Assets/Scenes/Level2.unity
     guid: 46b5a987c0fcfd34d912abda251a2ec0
+  - enabled: 0
+    path: Assets/Scenes/LevelArtPresent.unity
+    guid: b74fa5eb584a1294499ff423cbac051f
+  - enabled: 0
+    path: Assets/Scenes/DinisTestScene.unity
+    guid: 0bd856b7873b1144e8ee7fc723495c7d
+  - enabled: 0
+    path: Assets/Scenes/TestLevel1.unity
+    guid: f54d21e6e98217d41a16eb847300f377
+  - enabled: 0
+    path: Assets/Scenes/TestLevel2.unity
+    guid: b27f4df7346e27c42b177d20738fa61f
+  - enabled: 0
+    path: Assets/Scenes/TestLevel3.unity
+    guid: b3b13d831eb865247889b5a363419e7a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
