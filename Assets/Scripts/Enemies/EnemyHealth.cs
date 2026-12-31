@@ -14,40 +14,40 @@ public class EnemyHealth : MonoBehaviour
 
     [SerializeField] private GameObject _mainObject;
     [SerializeField] private GameObject _deathEffectPrefab;
-    private int _currentHealth;
-    private float _nextDamageTime;
+    private int currentHealth;
+    private float nextDamageTime;
 
-    private SpriteRenderer[] _spriteRenderers;
-    private Color[] _originalColors;
+    private SpriteRenderer[] spriteRenderers;
+    private Color[] originalColors;
 
     void Awake()
     {
         _scoreSystem = FindFirstObjectByType<ScoreSystem>();
 
-        _currentHealth = _maxHealth;
+        currentHealth = _maxHealth;
 
-        _spriteRenderers = GetComponentsInChildren<SpriteRenderer>();
+        spriteRenderers = GetComponentsInChildren<SpriteRenderer>();
 
-        _originalColors = new Color[_spriteRenderers.Length];
+        originalColors = new Color[spriteRenderers.Length];
 
-        for (int i = 0; i < _spriteRenderers.Length; i++)
+        for (int i = 0; i < spriteRenderers.Length; i++)
         {
-            _originalColors[i] = _spriteRenderers[i].color;
+            originalColors[i] = spriteRenderers[i].color;
         }
     }
 
     public void TakeDamage(int damage)
     {
         // Check if the enemy is still in its damage cooldown.
-        if (Time.time < _nextDamageTime)
+        if (Time.time < nextDamageTime)
         {
             return;
         }
 
-        _currentHealth -= damage;
-        _nextDamageTime = Time.time + _damageCooldown;
+        currentHealth -= damage;
+        nextDamageTime = Time.time + _damageCooldown;
 
-        if(_currentHealth <= 0)
+        if(currentHealth <= 0)
         {
             EnemyDeath();
             return;
@@ -78,7 +78,7 @@ public class EnemyHealth : MonoBehaviour
 
     private void SetSpriteColor(Color color)
     {
-        foreach (SpriteRenderer sprite in _spriteRenderers)
+        foreach (SpriteRenderer sprite in spriteRenderers)
         {
             sprite.color = color;
         }
@@ -86,11 +86,11 @@ public class EnemyHealth : MonoBehaviour
 
     private void RestoreSpriteColors()
     {
-        for (int i = 0; i < _spriteRenderers.Length; i++)
+        for (int i = 0; i < spriteRenderers.Length; i++)
         {
-            if (_spriteRenderers[i] != null)
+            if (spriteRenderers[i] != null)
             {
-                _spriteRenderers[i].color = _originalColors[i];
+                spriteRenderers[i].color = originalColors[i];
             }
         }
     }

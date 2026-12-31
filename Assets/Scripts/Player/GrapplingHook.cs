@@ -18,6 +18,8 @@ public class GrapplingHook : MonoBehaviour
     [SerializeField] private float _surfaceSkin = 0.02f;
 
     [SerializeField] private int _grappleDamage = 1;
+    
+    [SerializeField] private AudioSource _tongueSfx;
 
     private Rigidbody2D rb;
     private Collider2D playerCollider;
@@ -122,6 +124,7 @@ public class GrapplingHook : MonoBehaviour
         if (shouldAim && !isAiming)
         {
             StartLineExtension(_length * _unattachedVisualScale, _lineExtendSpeed);
+            _tongueSfx.Play();
         }
         else if (!shouldAim && isAiming)
         {

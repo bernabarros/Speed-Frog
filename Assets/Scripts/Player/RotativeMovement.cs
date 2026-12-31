@@ -24,6 +24,7 @@ public class RotativeMovement : MonoBehaviour
     [SerializeField, Range(0f, 90f)] private float _minimumSlopeAngle = 30f;
     [SerializeField, Min(0f)] private float _airDragRate = 1.5f;
     [SerializeField, Min(0f)] private float _wallFallSpeedThreshold = 3f;
+    [SerializeField] private AudioSource _jumpSfx;
 
     private PlayerInputHandler input;
     private GrapplingHook grapplingHook;
@@ -299,6 +300,7 @@ public class RotativeMovement : MonoBehaviour
             groundNormalOG = -startingGravityDirection;
             isJumping = true;
             _rigidbody2D.AddForce(jumpDir * _jumpForce, ForceMode2D.Impulse);
+            _jumpSfx.Play();
             return;
         }
 
@@ -309,6 +311,7 @@ public class RotativeMovement : MonoBehaviour
 
         isJumping = true;
         _rigidbody2D.AddForce(groundNormal * _jumpForce, ForceMode2D.Impulse);
+        _jumpSfx.Play();
     }
 
     public float GetHorizontalSpeed()

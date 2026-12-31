@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerHealth : MonoBehaviour
 {
     [SerializeField] private int _maxHealth = 1;
+    [SerializeField] private AudioSource _deathSfx;
     //[SerializeField] private RespawnPlayer _respawnPlayer;
     private int _currentHealth;
     private bool _isDying;
@@ -26,6 +27,7 @@ public class PlayerHealth : MonoBehaviour
         if(_currentHealth <= 0)
         {
             PlayerDeath();
+            _deathSfx.Play();
         }
     }
 
