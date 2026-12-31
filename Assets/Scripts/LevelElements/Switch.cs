@@ -27,6 +27,9 @@ public class Switch : MonoBehaviour
             _spriteRenderer.color = onColor;
         }
 
+        FindFirstObjectByType<PlayerAnimationHandler>().PlayTriggerSfx();
+        
+
         OnSwitchActivated?.Invoke();
     }
     

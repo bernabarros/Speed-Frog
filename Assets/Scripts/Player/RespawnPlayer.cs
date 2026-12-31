@@ -24,11 +24,16 @@ public class RespawnPlayer : MonoBehaviour
 
     public void SetRespawnPoint(SpawnPoint spawnPoint)
     {
+        if (_currentRespawnPoint == spawnPoint)
+            return;
+
         if (_currentRespawnPoint != null)
             _currentRespawnPoint.DeactivateSpawnPoint();
 
         _currentRespawnPoint = spawnPoint;
     }
+
+    public bool IsCurrentRespawnPoint(SpawnPoint spawnPoint) => _currentRespawnPoint == spawnPoint;
 
     public void PlayerRespawn()
     {

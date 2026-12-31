@@ -226,6 +226,7 @@ MonoBehaviour:
   _flashInterval: 0.1
   _mainObject: {fileID: 1561562736899587201}
   _deathEffectPrefab: {fileID: 7460017165783983833, guid: 85bca2ba30fe4ed439b8da06528f8dc3, type: 3}
+  _deathaudPref: {fileID: 2468807230977025136, guid: 5bc08459ad511634fb73426eaad9e8c7, type: 3}
 --- !u!114 &2080439281152649590
 MonoBehaviour:
   m_ObjectHideFlags: 0

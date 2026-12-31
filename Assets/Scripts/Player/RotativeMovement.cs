@@ -25,6 +25,7 @@ public class RotativeMovement : MonoBehaviour
     [SerializeField, Min(0f)] private float _airDragRate = 1.5f;
     [SerializeField, Min(0f)] private float _wallFallSpeedThreshold = 3f;
     [SerializeField] private AudioSource _jumpSfx;
+    [SerializeField] private AudioSource _landSfx;
 
     private PlayerInputHandler input;
     private GrapplingHook grapplingHook;
@@ -35,6 +36,8 @@ public class RotativeMovement : MonoBehaviour
     private float startingRotation;
     private bool isJumping;
     private bool isGrounded;
+    private bool waitingForGrappleLanding;
+    private bool hasLeftGroundAfterGrapple;
     private float oneSideProbeDuration;
 
     public LayerMask GroundLayer => _groundLayer;
@@ -82,6 +85,21 @@ public class RotativeMovement : MonoBehaviour
 
         bool isIdle = Mathf.Approximately(horizontalInput, 0f);
         isGrounded = touchingGround && !isJumping && !(isIdle && gravityPullsAwayFromSurface); // em superfícies onde a gravidade afasta o jogador, só mantém contacto enquanto há movimento
+
+        if (waitingForGrappleLanding)
+        {
+            if (!isGrounded)
+            {
+                hasLeftGroundAfterGrapple = true;
+            }
+            else if (hasLeftGroundAfterGrapple)
+            {
+                _landSfx.spatialBlend = 0f;
+                _landSfx.Play();
+                waitingForGrappleLanding = false;
+                hasLeftGroundAfterGrapple = false;
+            }
+        }
 
         if (isGrounded) groundNormalOG = groundNormal;
 
@@ -185,6 +203,13 @@ public class RotativeMovement : MonoBehaviour
         isGrounded = true;
         isJumping = false;
         _rigidbody2D.rotation = GetGroundAngle();
+    }
+
+    public void NotifyGrappleLaunch()
+    {
+        waitingForGrappleLanding = true;
+        hasLeftGroundAfterGrapple = false;
+        isGrounded = false;
     }
 
     private void ApplyGravity(bool isGrounded, bool isIdle, bool gravityPullsAwayFromSurface)
@@ -326,6 +351,8 @@ public class RotativeMovement : MonoBehaviour
         groundNormalOG = transform.up;
         isJumping = false;
         isGrounded = false;
+        waitingForGrappleLanding = false;
+        hasLeftGroundAfterGrapple = false;
         oneSideProbeDuration = 0f;
     }
 

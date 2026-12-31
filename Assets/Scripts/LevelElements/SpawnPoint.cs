@@ -5,14 +5,15 @@ public class SpawnPoint : MonoBehaviour
 {
     [SerializeField] private GameObject _lightSource;
     [SerializeField] private RespawnPlayer _respawnPlayer;
+    [SerializeField] private AudioSource _checkSfx;
 
-    private bool _isActive = false;
-    private SpriteRenderer _spriteRenderer;
+    private bool isActive = false;
+    private SpriteRenderer spriteRenderer;
     public event Action<SpawnPoint> OnSpawnPointActivated;
 
     private void Awake()
     {
-        _spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     private void OnEnable()
@@ -26,13 +27,16 @@ public class SpawnPoint : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if(_isActive)
+        if (isActive)
         {
             return;
         }
 
-        if(other.GetComponent<PlayerHealth>() != null)
+        if (other.GetComponent<PlayerHealth>() != null)
         {
+            if (!_respawnPlayer.IsCurrentRespawnPoint(this))
+                _checkSfx.Play();
+
             ActivateSpawnPoint();
         }
         /*
@@ -53,8 +57,8 @@ public class SpawnPoint : MonoBehaviour
 
     public void ActivateSpawnPoint()
     {
-        _isActive = true;
-        _spriteRenderer.color = Color.cyan;
+        isActive = true;
+        spriteRenderer.color = Color.cyan;
         _lightSource.SetActive(true);
 
         OnSpawnPointActivated?.Invoke(this);
@@ -62,8 +66,8 @@ public class SpawnPoint : MonoBehaviour
 
     public void DeactivateSpawnPoint()
     {
-        _isActive = false;
+        isActive = false;
         _lightSource.SetActive(false);
-        _spriteRenderer.color = Color.blue;
+        spriteRenderer.color = Color.blue;
     }
 }

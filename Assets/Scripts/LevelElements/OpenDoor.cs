@@ -39,5 +39,7 @@ public class OpenDoor : MonoBehaviour
             GetComponentInChildren<MeshRenderer>().enabled = false;
         }
         _boxCollider2D.enabled = false;
+
+        FindFirstObjectByType<PlayerAnimationHandler>().PlayTriggerSfx();
     }
 }

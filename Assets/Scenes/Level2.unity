@@ -18808,6 +18808,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelChange
   _levelIndex: 0
   _changeLevelAction: {fileID: -5351457528531785287, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  _saveScore: 0
+  _curLvlName: 
+  _fadeDuration: 0.5
 --- !u!4 &813457550
 Transform:
   m_ObjectHideFlags: 0
@@ -26438,6 +26441,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelChange
   _levelIndex: 0
   _changeLevelAction: {fileID: -5351457528531785287, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  _saveScore: 0
+  _curLvlName: 
+  _fadeDuration: 0.3
 --- !u!61 &1124319078
 BoxCollider2D:
   m_ObjectHideFlags: 0

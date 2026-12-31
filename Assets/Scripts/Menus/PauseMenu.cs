@@ -20,6 +20,8 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private InputActionAsset _inputActions;
     [SerializeField] private PlayerInputHandler _playerInputHandler;
     [SerializeField] private Button[] _btns;
+    [SerializeField] private AudioSource _music;
+    [SerializeField] private AudioSource _pauseSfx;
 
     private bool _isPaused;
     private RectTransform _pausePanelRect;
@@ -50,6 +52,11 @@ public class PauseMenu : MonoBehaviour
 
     public void PauseGame()
     {
+        if (_music != null)
+            _music.Pause();
+
+        _pauseSfx.Play();
+
         if (_pauseAnimation != null)
             StopCoroutine(_pauseAnimation);
 
@@ -70,7 +77,11 @@ public class PauseMenu : MonoBehaviour
 
     public void ResumeGame()
     {
+        if (_music != null)
+            _music.UnPause();
         _isPaused = false;
+
+        _pauseSfx.Play();
 
         Time.timeScale = 1f;
 
@@ -127,6 +138,7 @@ public class PauseMenu : MonoBehaviour
             return;
 
         _isTransitioning = true;
+        _pauseSfx.Play();
         StartCoroutine(FadeToMainMenu());
     }
 

@@ -7,6 +7,7 @@ public class PlayerAnimationHandler : MonoBehaviour
     [SerializeField] private PlayerInputHandler _input;
     [SerializeField] private RotativeMovement _movement;
     [SerializeField] private SpriteRenderer _spriteRenderer;
+    [SerializeField] private AudioSource _triggerSfx;
 
 
     private void Update()
@@ -15,5 +16,11 @@ public class PlayerAnimationHandler : MonoBehaviour
         _animator.SetBool("IsWalking", walking);
         _animator.SetBool("IsJumping", _movement.IsJumping);
         _animator.SetBool("IsFlipped", _spriteRenderer.flipX);
+    }
+
+    public void PlayTriggerSfx()
+    {
+        _triggerSfx.spatialBlend = 0f;
+        _triggerSfx.Play();
     }
 }

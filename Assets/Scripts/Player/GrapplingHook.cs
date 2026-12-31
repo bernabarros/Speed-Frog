@@ -93,6 +93,7 @@ public class GrapplingHook : MonoBehaviour
             if (isLaunchTarget)
             {
                 rb.linearVelocity = launchDirection * _grapplePointLaunchSpeed;
+                movement.NotifyGrappleLaunch();
             }
             else
             {

@@ -14,6 +14,7 @@ public class EnemyHealth : MonoBehaviour
 
     [SerializeField] private GameObject _mainObject;
     [SerializeField] private GameObject _deathEffectPrefab;
+    [SerializeField] private GameObject _deathaudPref;
     private int currentHealth;
     private float nextDamageTime;
 
@@ -100,6 +101,8 @@ public class EnemyHealth : MonoBehaviour
         _scoreSystem.AddScore(20);
         GameObject deathEffect = Instantiate(_deathEffectPrefab, transform.position, transform.rotation);
         Destroy(deathEffect, 2f);
+        GameObject deathSound = Instantiate(_deathaudPref, transform.position, transform.rotation);
+        Destroy(deathSound, 2f);
         Destroy(_mainObject);
     }
 }

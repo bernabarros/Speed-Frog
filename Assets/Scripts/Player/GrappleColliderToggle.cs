@@ -54,6 +54,7 @@ public class GrappleColliderToggle : MonoBehaviour
         }
 
         restoreCoroutine = StartCoroutine(RestoreCollidersAfterDelay());
+        FindFirstObjectByType<PlayerAnimationHandler>().PlayTriggerSfx();
     }
 
     private IEnumerator RestoreCollidersAfterDelay()

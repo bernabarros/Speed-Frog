@@ -3,12 +3,14 @@ using TMPro;
 
 public class ScoreSystem : MonoBehaviour
 {
-    private int _scoreTotal;
+    private int scoreTotal;
     [SerializeField] private TextMeshProUGUI _scoreTotalText;
+    [SerializeField] private AudioSource _coinSfx;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _scoreTotalText.text = _scoreTotal.ToString("D5");
+        _scoreTotalText.text = scoreTotal.ToString("D5");
     }
 
     // Update is called once per frame
@@ -20,6 +22,7 @@ public class ScoreSystem : MonoBehaviour
     {
         if (collision.gameObject.tag == "Coin")
         {
+            _coinSfx.Play();
             Destroy(collision.gameObject);
             AddScore(10);
         }
@@ -27,7 +30,12 @@ public class ScoreSystem : MonoBehaviour
 
     public void AddScore(int _score)
     {
-        _scoreTotal += _score;
-        _scoreTotalText.text = _scoreTotal.ToString("D5");
+        scoreTotal += _score;
+        _scoreTotalText.text = scoreTotal.ToString("D5");
+    }
+
+    public float GetScoreTotal()
+    {
+        return scoreTotal;
     }
 }
