@@ -41,11 +41,7 @@ public class MainMenu : MonoBehaviour
 
     public void ExitGame()
     {
-        #if UNITY_EDITOR
-            EditorApplication.ExitPlaymode();
-        #else
-            Application.Quit();
-        #endif
+        StartCoroutine(FadeAndExit());
     }
 
     IEnumerator FadeAndLoadLevel(int levelIndex)
@@ -53,6 +49,17 @@ public class MainMenu : MonoBehaviour
         _fadeScreen.SetTrigger("FadeOut");
         yield return new WaitForSeconds(_fadeDuration);
         SceneManager.LoadScene(levelIndex);
+    }
+
+    IEnumerator FadeAndExit()
+    {
+        _fadeScreen.SetTrigger("FadeOut");
+        yield return new WaitForSeconds(_fadeDuration);
+#if UNITY_EDITOR
+        EditorApplication.ExitPlaymode();
+#else
+        Application.Quit();
+#endif
     }
 
     void Update()
